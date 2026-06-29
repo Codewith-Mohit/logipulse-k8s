@@ -6,6 +6,9 @@ metadata:
   labels:
     app: {{ .Release.Name }}
 spec:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
   replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
@@ -29,6 +32,9 @@ spec:
           {{- else if eq .Release.Name "frontend-ui" -}}
           {{- $repo = "logipulse-frontend-ui" -}}
           {{- end }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readonlyRootFilesystem: true
           image: "{{ $repo }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           ports:
@@ -59,3 +65,10 @@ spec:
               value: "Server=sqlserver-service.logipulse.svc.cluster.local,1433;Database=LogiPulseOrders;User Id=sa;Password=YourStrong@Password123;TrustServerCertificate=True;"
               {{- end }}
             {{- end }}
+          resources:
+            requests:
+              cpu: "100m"      # 100 millicores (0.1 CPU core baseline)
+              memory: "128Mi"
+            limits:
+              cpu: "300m"
+              memory: "256Mi"

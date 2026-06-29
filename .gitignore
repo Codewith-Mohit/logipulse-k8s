@@ -1,0 +1,32 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Kubernetes local artifacts
+*.log
+*.tmp
+*.bak
+
+# Secrets and config overrides
+*.env
+.env*
+secrets/*.txt
+
+# Helm / package artifacts
+charts/*/charts/
+*.tgz
+
+# Local test output
+coverage/
+node_modules/
+__pycache__/
+*.pyc
+
+# Temporary files
+.tmp/
